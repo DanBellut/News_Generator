@@ -1,26 +1,30 @@
-# News_Generator
-An automated Python project that collects real-time news about Turkey from major media outlets and rewrites them into short, fact-based news briefs in the classic dpa (Deutsche Presse-Agentur) journalistic style using OpenAI.
+# News Generator
 
-Instead of reading through dozens of different websites, this tool automatically pulls raw articles, cleans up duplicate coverage, translates foreign text, and outputs ready-to-publish summary reports directly into a database.
+An automated Python pipeline that collects the latest news about Turkey from Turkish media outlets and uses OpenAI to rewrite them into a short, fact-based German news brief in the style of dpa (Deutsche Presse-Agentur), stored in a local database.
 
-Features
-Multi-Source Aggregation: Automatically fetches real-time updates from top Turkish and international news outlets (Anadolu Agency, TRT World, Gazete Duvar, BBC, DW).
+> **Status:** Early prototype.
 
-AI Synthesis: Uses OpenAI (gpt-4o-mini) to merge overlapping stories from multiple outlets into a single, cohesive report.
+## Features
 
-dpa Journalistic Style: Applies the inverted pyramid rule—putting the most important facts (who, what, when, where, why) right in the lead sentence.
+- **Multi-source aggregation:** Fetches the latest English-language updates from Anadolu Agency, TRT World, Hürriyet Daily News, Gazete Duvar English and Daily Sabah via RSS, and skips feeds that are unreachable.
+- **dpa journalistic style:** Uses `gpt-4o-mini` in JSON mode to merge overlapping stories into one neutral brief following the inverted pyramid, with who, what, when, where and why in the lead sentence.
+- **German output:** Translates the English source material into a German news brief.
+- **Source attribution:** Names the outlet behind each claim in the text, which matters because several sources are state-run or government-aligned.
+- **Fact guardrail:** The model may only use facts, names, numbers and quotes from the source items.
+- **Source tracking:** Saves each brief with timestamp and the title and link of every source item in a local SQLite database (`automated_news.db`).
 
-Auto-Translation: Reads native Turkish and English sources and outputs clean German news summaries.
+## Usage
 
-Database Storage: Saves processed articles, timestamps, and source links into a local SQLite database (automated_news.db).
+```bash
+pip install -r requirements.txt
+export OPENAI_API_KEY="your-key"      # Windows PowerShell: $env:OPENAI_API_KEY="your-key"
+python news_generator.py
+```
 
-Built for Scaling: Cleanly structured code, making it easy to add more countries (US, EU, China, India, Russia) in the future.
+## Important note
 
-Tech Stack
-Language: Python 3.10+
+The generated briefs are AI rewrites of third-party journalism. They should not be published without editorial review and clear AI labeling.
 
-Parsing: feedparser
+## Roadmap
 
-AI Processing: OpenAI API (gpt-4o-mini)
-
-Database: SQLite3
+Turkish-language sources · international outlets (BBC, DW) for more balance · scheduled runs · more countries (US, EU, China, India, Russia)
